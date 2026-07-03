@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akashic Time Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stars"></div>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4.5"></circle>
+    <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+  </svg>
+</button>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand-mark" aria-hidden="true"></div>
+    <h1>Akashic Time Machine</h1>
+    <p class="tagline">a record of every second</p>
+  </header>
+
+  <nav class="modes" role="tablist" aria-label="Time modes">
+    <button class="active" data-mode="clock" role="tab" aria-selected="true">Clock</button>
+    <button data-mode="stopwatch" role="tab" aria-selected="false">Stopwatch</button>
+    <button data-mode="pomodoro" role="tab" aria-selected="false">Pomodoro</button>
+  </nav>
+
+  <div class="panel">
+    <div class="ring r1" aria-hidden="true"></div>
+    <div class="ring r2" aria-hidden="true"></div>
+
+    <div class="tube">
+
+      <!-- CLOCK -->
+      <section class="mode-section active" id="clock-section">
+        <div class="digits" id="clock-digits">--:--:--</div>
+        <div class="sub-line" id="clock-date">loading date</div>
+        <div class="format-toggle">
+          <span>12h</span>
+          <button class="switch" id="format-switch" role="switch" aria-checked="false" aria-label="Toggle 24 hour format"></button>
+          <span>24h</span>
+        </div>
+      </section>
+
+      <!-- STOPWATCH -->
+      <section class="mode-section" id="stopwatch-section">
+        <div class="digits" id="sw-digits">00:00<span class="unit">.00</span></div>
+        <div class="controls">
+          <button class="btn primary" id="sw-start">Start</button>
+          <button class="btn" id="sw-lap" disabled>Lap</button>
+          <button class="btn" id="sw-reset" disabled>Reset</button>
+        </div>
+        <ul class="laps" id="sw-laps"></ul>
+      </section>
+
+      <!-- POMODORO -->
+      <section class="mode-section" id="pomodoro-section">
+        <div class="pomo-ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="pomo-ring-bg" cx="60" cy="60" r="54"></circle>
+            <circle class="pomo-ring-fg" id="pomo-ring" cx="60" cy="60" r="54"
+              stroke-dasharray="339.3" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="pomo-center">
+            <div class="pomo-mode" id="pomo-mode">Focus</div>
+            <div class="digits small" id="pomo-digits">25:00</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="pomo-start">Start</button>
+          <button class="btn" id="pomo-reset">Reset</button>
+          <button class="btn" id="pomo-skip">Skip</button>
+        </div>
+
+        <div class="pomo-settings">
+          <label>Focus
+            <input type="number" id="pomo-focus-input" min="1" max="120" value="25">
+          </label>
+          <label>Break
+            <input type="number" id="pomo-break-input" min="1" max="60" value="5">
+          </label>
+        </div>
+
+        <div class="pomo-cycles">Sessions completed: <b id="pomo-count">0</b></div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="divider"></div>
+    <p>made with love by <span class="credit">AKASH SEN</span></p>
+    <p class="contact">Contact: 9616872037</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
